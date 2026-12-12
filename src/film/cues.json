@@ -1,0 +1,510 @@
+{
+ "duration": 299.756,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Everything begins with time",
+   "start": 0.0,
+   "end": 30.386
+  },
+  {
+   "id": "s2",
+   "title": "The problem with fixed hardware",
+   "start": 30.386,
+   "end": 65.992
+  },
+  {
+   "id": "s3",
+   "title": "What if the protocol were a program?",
+   "start": 65.992,
+   "end": 87.595
+  },
+  {
+   "id": "s4",
+   "title": "Inside MORPH",
+   "start": 87.595,
+   "end": 122.346
+  },
+  {
+   "id": "s5",
+   "title": "The mathematics of time",
+   "start": 122.346,
+   "end": 183.301
+  },
+  {
+   "id": "s6",
+   "title": "One chip, many protocols",
+   "start": 183.301,
+   "end": 216.531
+  },
+  {
+   "id": "s7",
+   "title": "Capture, and replay",
+   "start": 216.531,
+   "end": 238.019
+  },
+  {
+   "id": "s8",
+   "title": "Mathematics meets silicon",
+   "start": 238.019,
+   "end": 280.407
+  },
+  {
+   "id": "s9",
+   "title": "One architecture",
+   "start": 280.407,
+   "end": 299.756
+  }
+ ],
+ "lines": [
+  {
+   "id": "s1.silence",
+   "start": 2.8,
+   "end": 5.401,
+   "text": "Before there is data, there is silence on a wire.",
+   "phrases": [
+    1.2
+   ]
+  },
+  {
+   "id": "s1.instant",
+   "start": 6.351,
+   "end": 9.148,
+   "text": "Then, at one precise instant, the voltage moves.",
+   "phrases": [
+    1.8
+   ]
+  },
+  {
+   "id": "s1.held",
+   "start": 10.248,
+   "end": 14.706,
+   "text": "It rises. It holds. It falls. And the meaning can live in how long it held.",
+   "phrases": [
+    0.87,
+    1.61,
+    2.53
+   ]
+  },
+  {
+   "id": "s1.promises",
+   "start": 15.406,
+   "end": 20.543,
+   "text": "Every digital protocol is a list of events, and a set of promises about the time between them.",
+   "phrases": [
+    1.42,
+    2.77
+   ]
+  },
+  {
+   "id": "s1.gaps",
+   "start": 21.143,
+   "end": 29.086,
+   "text": "Write each event down as a moment. Subtract neighbours, and what remains is a sequence of gaps, each one bound to fall inside a window.",
+   "phrases": [
+    2.32,
+    3.69,
+    5.92
+   ]
+  },
+  {
+   "id": "s2.rhythm",
+   "start": 30.986,
+   "end": 40.624,
+   "text": "Each protocol has its own rhythm. A serial port frames its bytes. SPI brings its own clock. An LED strip hides bits in the width of a pulse.",
+   "phrases": [
+    2.19,
+    4.37,
+    6.53,
+    8.92
+   ]
+  },
+  {
+   "id": "s2.fixed",
+   "start": 41.124,
+   "end": 46.003,
+   "text": "The classic answer is one controller for each: fast, but fluent in one language.",
+   "phrases": [
+    2.8,
+    3.39
+   ]
+  },
+  {
+   "id": "s2.software",
+   "start": 46.503,
+   "end": 53.543,
+   "text": "The opposite answer is a processor, moving pins in software. Flexible, but exact timing is harder to guarantee.",
+   "phrases": [
+    2.05,
+    4.08,
+    4.88
+   ]
+  },
+  {
+   "id": "s2.middle",
+   "start": 54.043,
+   "end": 64.792,
+   "text": "In between, programmable I/O engines already exist, and they work well. MORPH joins them with a narrower question: how much can you prove about time, if the machine is small enough?",
+   "phrases": [
+    0.79,
+    3.42,
+    4.74,
+    7.4,
+    9.22
+   ]
+  },
+  {
+   "id": "s3.events",
+   "start": 66.592,
+   "end": 70.282,
+   "text": "So take the events themselves, and turn each one into an instruction.",
+   "phrases": [
+    1.84
+   ]
+  },
+  {
+   "id": "s3.drive",
+   "start": 70.632,
+   "end": 73.509,
+   "text": "Drive the pin high. Wait. Drive it low. Wait.",
+   "phrases": [
+    1.17,
+    2.45
+   ]
+  },
+  {
+   "id": "s3.words",
+   "start": 74.009,
+   "end": 79.385,
+   "text": "Each instruction is one sixteen-bit word. Sixty-four words are the whole program memory.",
+   "phrases": [
+    2.92
+   ]
+  },
+  {
+   "id": "s3.morph",
+   "start": 80.785,
+   "end": 83.495,
+   "text": "This is MORPH. Here, the protocol is the program.",
+   "phrases": [
+    0.95
+   ]
+  },
+  {
+   "id": "s4.layers",
+   "start": 88.095,
+   "end": 91.871,
+   "text": "Open it up. This is the real layout, pulled apart layer by layer.",
+   "phrases": [
+    1.06,
+    2.47
+   ]
+  },
+  {
+   "id": "s4.fetch",
+   "start": 92.471,
+   "end": 100.94,
+   "text": "The program sits in one thousand and twenty-four flip-flops. A counter selects one word. One clock cycle fetches it. The next executes it.",
+   "phrases": [
+    3.63,
+    5.52,
+    7.34
+   ]
+  },
+  {
+   "id": "s4.cost",
+   "start": 101.44,
+   "end": 109.418,
+   "text": "Wait loads a counter, and the machine counts down. A wait of n costs exactly n plus two cycles. Almost everything else costs two.",
+   "phrases": [
+    1.27,
+    3.03,
+    3.85,
+    6.22
+   ]
+  },
+  {
+   "id": "s4.edge",
+   "start": 109.918,
+   "end": 121.246,
+   "text": "The exception is Edge, which waits for the outside world. Two flip-flops synchronize the input, and exactly four clock edges after a new level is first sampled, the next instruction runs.",
+   "phrases": [
+    1.52,
+    3.8,
+    6.07,
+    6.84,
+    9.89
+   ]
+  },
+  {
+   "id": "s5.ticks",
+   "start": 123.046,
+   "end": 128.909,
+   "text": "Real time is continuous. A clock cuts it into equal steps: here, twenty nanoseconds each.",
+   "phrases": [
+    2.04,
+    4.16,
+    4.61
+   ]
+  },
+  {
+   "id": "s5.window",
+   "start": 129.309,
+   "end": 141.96,
+   "text": "A datasheet speaks in windows. This pulse may last from two hundred fifty to five hundred fifty nanoseconds. Count in cycles, round inward, and the window becomes whole numbers: thirteen to twenty-seven.",
+   "phrases": [
+    2.14,
+    6.92,
+    8.19,
+    9.28,
+    11.35
+   ]
+  },
+  {
+   "id": "s5.affine",
+   "start": 142.46,
+   "end": 148.431,
+   "text": "Every instruction has an exact cost, so the pulse has an exact length: four, plus the wait we choose.",
+   "phrases": [
+    2.24,
+    4.24,
+    4.76
+   ]
+  },
+  {
+   "id": "s5.lattice",
+   "start": 148.931,
+   "end": 154.457,
+   "text": "One LED bit needs three such waits, so every candidate program is a point in space.",
+   "phrases": [
+    2.84
+   ]
+  },
+  {
+   "id": "s5.cut",
+   "start": 154.757,
+   "end": 166.081,
+   "text": "Each timing window is a pair of parallel planes. Cut once. Cut again. Of more than sixteen million combinations, two thousand and thirty survive, and every one obeys the datasheet.",
+   "phrases": [
+    3.17,
+    4.22,
+    5.24,
+    7.63,
+    9.52
+   ]
+  },
+  {
+   "id": "s5.optimum",
+   "start": 166.481,
+   "end": 169.252,
+   "text": "None of them comes closer to the ideal than this one.",
+   "phrases": [
+    2.18
+   ]
+  },
+  {
+   "id": "s5.empty",
+   "start": 170.352,
+   "end": 182.101,
+   "text": "And sometimes, nothing survives. Ten-megabit Manchester wants a half-bit of fifty nanoseconds, within five percent. At fifty megahertz, no whole number of cycles fits, and the tools say so.",
+   "phrases": [
+    0.98,
+    2.54,
+    4.56,
+    4.9,
+    6.13,
+    7.71,
+    8.87,
+    10.66
+   ]
+  },
+  {
+   "id": "s6.frozen",
+   "start": 183.901,
+   "end": 190.64,
+   "text": "Here is the experiment that matters. The layout was signed off, and frozen. Only then were five new programs written.",
+   "phrases": [
+    2.2,
+    3.46,
+    4.53,
+    6.61
+   ]
+  },
+  {
+   "id": "s6.ws",
+   "start": 191.14,
+   "end": 195.511,
+   "text": "WS2812: coloured light, encoded in the width of a pulse.",
+   "phrases": [
+    1.94,
+    2.71
+   ]
+  },
+  {
+   "id": "s6.dmx",
+   "start": 196.311,
+   "end": 199.98,
+   "text": "DMX512, for stage lighting, at logic level.",
+   "phrases": [
+    1.77
+   ]
+  },
+  {
+   "id": "s6.wire",
+   "start": 201.18,
+   "end": 206.023,
+   "text": "1-Wire: one shared line, where the chip speaks, lets go, and listens for an answer.",
+   "phrases": [
+    0.98,
+    2.91,
+    3.62
+   ]
+  },
+  {
+   "id": "s6.man",
+   "start": 206.623,
+   "end": 211.273,
+   "text": "And Manchester, twice: once exact, and once as a compact loop, one cycle off.",
+   "phrases": [
+    1.68
+   ]
+  },
+  {
+   "id": "s6.same",
+   "start": 212.173,
+   "end": 215.331,
+   "text": "Not one gate moved. Only the words in memory changed.",
+   "phrases": [
+    1.43
+   ]
+  },
+  {
+   "id": "s7.listen",
+   "start": 217.131,
+   "end": 223.653,
+   "text": "The same clock can listen. When an input changes, MORPH stores a small record: which pin, what level, and when.",
+   "phrases": [
+    1.74,
+    4.76
+   ]
+  },
+  {
+   "id": "s7.compile",
+   "start": 224.153,
+   "end": 227.31,
+   "text": "On a host computer, those moments become instructions again.",
+   "phrases": [
+    1.25
+   ]
+  },
+  {
+   "id": "s7.overlay",
+   "start": 228.21,
+   "end": 232.899,
+   "text": "Play it back, lay it over the original, and the gaps agree: six cycles, and six.",
+   "phrases": [
+    2.09,
+    3.31
+   ]
+  },
+  {
+   "id": "s7.honest",
+   "start": 233.499,
+   "end": 237.019,
+   "text": "It does not understand the protocol. It reproduces the timing.",
+   "phrases": [
+    2.14
+   ]
+  },
+  {
+   "id": "s8.believe",
+   "start": 238.619,
+   "end": 240.177,
+   "text": "But why believe these numbers?",
+   "phrases": []
+  },
+  {
+   "id": "s8.induct",
+   "start": 240.677,
+   "end": 251.048,
+   "text": "Five timing properties are proved on the hardware description itself. They hold from reset. And whenever they have held for a few steps, they hold for the next. So they hold forever.",
+   "phrases": [
+    4.21,
+    5.76,
+    7.83,
+    9.26
+   ]
+  },
+  {
+   "id": "s8.controls",
+   "start": 251.548,
+   "end": 254.193,
+   "text": "Seven deliberately false versions were refuted.",
+   "phrases": [
+    0.59
+   ]
+  },
+  {
+   "id": "s8.agree",
+   "start": 254.543,
+   "end": 265.629,
+   "text": "Then, the five programs ran on the model, on the hardware description, and on the signed-off netlist. Pin for pin, they agreed, for one hundred fifty-four thousand and sixty-five cycles.",
+   "phrases": [
+    2.7,
+    4.24,
+    6.25,
+    7.97
+   ]
+  },
+  {
+   "id": "s8.silicon",
+   "start": 266.229,
+   "end": 273.93,
+   "text": "And this is where the mathematics lands: nine thousand cells, a third of a kilometre of wire, timing closed at fifty megahertz.",
+   "phrases": [
+    2.38,
+    3.83,
+    5.75,
+    6.81
+   ]
+  },
+  {
+   "id": "s8.honesty",
+   "start": 274.43,
+   "end": 279.207,
+   "text": "It has not been fabricated. These are properties of a design, not measurements of silicon.",
+   "phrases": [
+    1.76,
+    3.48
+   ]
+  },
+  {
+   "id": "s9.return",
+   "start": 281.407,
+   "end": 284.309,
+   "text": "So, return to the quiet wire, and the single pulse.",
+   "phrases": [
+    1.92
+   ]
+  },
+  {
+   "id": "s9.number",
+   "start": 285.209,
+   "end": 289.945,
+   "text": "It was never only a voltage. It was a number, inside a window, inside a program.",
+   "phrases": [
+    1.88,
+    2.72
+   ]
+  },
+  {
+   "id": "s9.one",
+   "start": 291.545,
+   "end": 293.756,
+   "text": "One architecture. Many protocols.",
+   "phrases": [
+    1.19
+   ]
+  }
+ ]
+}

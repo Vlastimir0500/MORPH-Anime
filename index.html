@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MORPH: The Geometry of Time</title>
+<meta name="description" content="A five-minute animated film about time, protocols and a small programmable timing engine. By Vlastimir.">
+<meta name="author" content="Vlastimir">
+<meta name="theme-color" content="#030509">
+<meta property="og:title" content="MORPH: The Geometry of Time">
+<meta property="og:description" content="Every digital protocol is a set of promises about time. An animated film by Vlastimir.">
+<meta property="og:type" content="video.other">
+<meta property="og:url" content="https://vlastimir0500.github.io/MORPH-Anime/">
+<meta property="og:image" content="https://vlastimir0500.github.io/MORPH-Anime/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+<main id="stage" aria-label="The film">
+  <canvas id="film" role="img" aria-label="Animated film. The narration is available as captions and as a transcript."></canvas>
+  <p id="caption" aria-hidden="true"></p>
+</main>
+
+<section id="open" aria-labelledby="name">
+  <p class="over">MORPH</p>
+  <h1 id="name">The Geometry of Time</h1>
+  <button id="begin" type="button"><svg viewBox="0 0 220 60" aria-hidden="true"><path d="M4 46H70V14H150V46H216"/></svg><span>Play the film</span></button>
+  <p class="hint">5 minutes, with narration and music. Best with sound.</p>
+</section>
+
+<section id="bar" aria-label="Film controls">
+  <div id="line">
+    <div id="marks" aria-hidden="true"></div>
+    <input id="seek" type="range" min="0" max="300" step="0.01" value="0" aria-label="Film position">
+    <output id="peek" aria-hidden="true"></output>
+  </div>
+  <div class="row">
+    <button id="play" type="button" aria-label="Play" title="Play or pause (Space)"></button>
+    <button id="again" type="button" aria-label="Restart" title="Restart (Home)"></button>
+    <span id="time">0:00 / 5:00</span>
+    <div class="menu"><button id="scenes" type="button" aria-expanded="false" aria-controls="scene-list" title="Choose a scene"><span id="scene">1. Everything begins with time</span></button><ol id="scene-list" hidden></ol></div>
+    <span class="push"></span>
+    <label class="vol" title="Narration volume"><span>Voice</span><input id="voice" type="range" min="0" max="1" step="0.01" aria-label="Narration volume"></label>
+    <label class="vol" title="Music volume"><span>Music</span><input id="music" type="range" min="0" max="1" step="0.01" aria-label="Music volume"></label>
+    <button id="mute" type="button" aria-pressed="false" aria-label="Mute" title="Mute (M)"></button>
+    <button id="cc" type="button" aria-pressed="true" aria-label="Captions" title="Captions (C)">CC</button>
+    <select id="speed" aria-label="Playback speed" title="Playback speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+    <select id="size" aria-label="Picture size" title="Picture size"><option value="0">Auto</option><option value="1280">720p</option><option value="1920">1080p</option><option value="2560">1440p</option><option value="3840">4K</option></select>
+    <button id="rec" type="button" title="Recording view: fullscreen, from the start, nothing but the film. Esc leaves it.">Recording view</button>
+    <button id="info" type="button">About</button>
+    <button id="full" type="button" aria-label="Fullscreen" title="Fullscreen (F)"></button>
+  </div>
+</section>
+
+<dialog id="about" aria-labelledby="about-title">
+  <h2 id="about-title">About this film</h2>
+  <p>Made by Vlastimir to explain MORPH, a small programmable engine for timing-exact digital protocols.</p>
+  <h3>What is real</h3>
+  <p>The waveforms, instruction words, states and cycle counts are recorded runs of the project’s verified model. The chip is the signed-off layout of commit 1290ce4 for IHP SG13CMOS5L: its mask layers, its placed cells, and the flip-flop of every bit you see lit. The 2,030 solutions are counted from the published timing certificate. Proof and test figures come from the project’s logs.</p>
+  <h3>What is drawn</h3>
+  <p>Sky, sea, light, colours, the height of the cells and the space between separated layers are illustration. The LEDs, the lamps and the 1-Wire slave are simulated. Replay has been checked on the model only, and no chip has been fabricated or measured.</p>
+  <h3>Credits</h3>
+  <p>The narration is a synthetic voice: Kokoro-82M, licensed under Apache 2.0. The music is an original score made for this film. Fonts and software are listed in the <a href="third-party-licenses.txt">licence notices</a>.</p>
+  <p><a href="https://github.com/Vlastimir0500/MORPH-Anime">Source, storyboard and export instructions</a> · <a href="https://vlastimir0500.github.io/MORPH/">The engineering site</a></p>
+  <details><summary>Transcript</summary><div id="transcript"></div></details>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+<noscript>This film is drawn by your browser and needs JavaScript.</noscript>
+</body>
+</html>

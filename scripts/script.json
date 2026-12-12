@@ -1,0 +1,65 @@
+{
+  "scenes": [
+    {"id": "s1", "title": "Everything begins with time", "lead": 2.8, "tail": 0.9, "lines": [
+      {"id": "silence", "text": "Before there is data, there is silence on a wire.", "gap": 0.95},
+      {"id": "instant", "text": "Then, at one precise instant, the voltage moves.", "gap": 1.1},
+      {"id": "held", "text": "It rises. It holds. It falls. And the meaning can live in how long it held.", "gap": 0.7},
+      {"id": "promises", "text": "Every digital protocol is a list of events, and a set of promises about the time between them.", "gap": 0.6},
+      {"id": "gaps", "text": "Write each event down as a moment. Subtract neighbours, and what remains is a sequence of gaps, each one bound to fall inside a window.", "gap": 0.4}
+    ]},
+    {"id": "s2", "title": "The problem with fixed hardware", "lead": 0.6, "tail": 0.9, "lines": [
+      {"id": "rhythm", "text": "Each protocol has its own rhythm. A serial port frames its bytes. SPI brings its own clock. An LED strip hides bits in the width of a pulse.", "say": "Each protocol has its own rhythm. A serial port frames its bytes. S P I brings its own clock. An L E D strip hides bits in the width of a pulse.", "gap": 0.5},
+      {"id": "fixed", "text": "The classic answer is one controller for each: fast, but fluent in one language.", "gap": 0.5},
+      {"id": "software", "text": "The opposite answer is a processor, moving pins in software. Flexible, but exact timing is harder to guarantee.", "gap": 0.5},
+      {"id": "middle", "text": "In between, programmable I/O engines already exist, and they work well. MORPH joins them with a narrower question: how much can you prove about time, if the machine is small enough?", "say": "In between, programmable I O engines already exist, and they work well. Morph joins them with a narrower question. How much can you prove about time, if the machine is small enough?", "gap": 0.3}
+    ]},
+    {"id": "s3", "title": "What if the protocol were a program?", "lead": 0.6, "tail": 3.9, "lines": [
+      {"id": "events", "text": "So take the events themselves, and turn each one into an instruction.", "gap": 0.35},
+      {"id": "drive", "text": "Drive the pin high. Wait. Drive it low. Wait.", "gap": 0.5},
+      {"id": "words", "text": "Each instruction is one sixteen-bit word. Sixty-four words are the whole program memory.", "gap": 1.4},
+      {"id": "morph", "text": "This is MORPH. Here, the protocol is the program.", "say": "This is Morph. Here, the protocol, is the program.", "gap": 0.2}
+    ]},
+    {"id": "s4", "title": "Inside MORPH", "lead": 0.5, "tail": 0.8, "lines": [
+      {"id": "layers", "text": "Open it up. This is the real layout, pulled apart layer by layer.", "gap": 0.6},
+      {"id": "fetch", "text": "The program sits in one thousand and twenty-four flip-flops. A counter selects one word. One clock cycle fetches it. The next executes it.", "gap": 0.5},
+      {"id": "cost", "text": "Wait loads a counter, and the machine counts down. A wait of n costs exactly n plus two cycles. Almost everything else costs two.", "say": "Wait loads a counter, and the machine counts down. A wait of N, costs exactly N plus two cycles. Almost everything else, costs two.", "gap": 0.5},
+      {"id": "edge", "text": "The exception is Edge, which waits for the outside world. Two flip-flops synchronize the input, and exactly four clock edges after a new level is first sampled, the next instruction runs.", "gap": 0.3}
+    ]},
+    {"id": "s5", "title": "The mathematics of time", "lead": 0.7, "tail": 0.9, "lines": [
+      {"id": "ticks", "text": "Real time is continuous. A clock cuts it into equal steps: here, twenty nanoseconds each.", "gap": 0.4},
+      {"id": "window", "text": "A datasheet speaks in windows. This pulse may last from two hundred fifty to five hundred fifty nanoseconds. Count in cycles, round inward, and the window becomes whole numbers: thirteen to twenty-seven.", "gap": 0.5},
+      {"id": "affine", "text": "Every instruction has an exact cost, so the pulse has an exact length: four, plus the wait we choose.", "gap": 0.5},
+      {"id": "lattice", "text": "One LED bit needs three such waits, so every candidate program is a point in space.", "say": "One L E D bit needs three such waits, so every candidate program is a point in space.", "gap": 0.3},
+      {"id": "cut", "text": "Each timing window is a pair of parallel planes. Cut once. Cut again. Of more than sixteen million combinations, two thousand and thirty survive, and every one obeys the datasheet.", "gap": 0.4},
+      {"id": "optimum", "text": "None of them comes closer to the ideal than this one.", "gap": 1.1},
+      {"id": "empty", "text": "And sometimes, nothing survives. Ten-megabit Manchester wants a half-bit of fifty nanoseconds, within five percent. At fifty megahertz, no whole number of cycles fits, and the tools say so.", "gap": 0.3}
+    ]},
+    {"id": "s6", "title": "One chip, many protocols", "lead": 0.6, "tail": 1.0, "lines": [
+      {"id": "frozen", "text": "Here is the experiment that matters. The layout was signed off, and frozen. Only then were five new programs written.", "gap": 0.5},
+      {"id": "ws", "text": "WS2812: coloured light, encoded in the width of a pulse.", "say": "W S twenty-eight twelve: coloured light, encoded in the width of a pulse.", "gap": 0.8},
+      {"id": "dmx", "text": "DMX512, for stage lighting, at logic level.", "say": "D M X five twelve, for stage lighting, at logic level.", "gap": 1.2},
+      {"id": "wire", "text": "1-Wire: one shared line, where the chip speaks, lets go, and listens for an answer.", "say": "One wire: one shared line, where the chip speaks, lets go, and listens for an answer.", "gap": 0.6},
+      {"id": "man", "text": "And Manchester, twice: once exact, and once as a compact loop, one cycle off.", "gap": 0.9},
+      {"id": "same", "text": "Not one gate moved. Only the words in memory changed.", "gap": 0.2}
+    ]},
+    {"id": "s7", "title": "Capture, and replay", "lead": 0.6, "tail": 0.8, "lines": [
+      {"id": "listen", "text": "The same clock can listen. When an input changes, MORPH stores a small record: which pin, what level, and when.", "say": "The same clock can listen. When an input changes, Morph stores a small record: which pin, what level, and when.", "gap": 0.5},
+      {"id": "compile", "text": "On a host computer, those moments become instructions again.", "gap": 0.9},
+      {"id": "overlay", "text": "Play it back, lay it over the original, and the gaps agree: six cycles, and six.", "gap": 0.6},
+      {"id": "honest", "text": "It does not understand the protocol. It reproduces the timing.", "gap": 0.2}
+    ]},
+    {"id": "s8", "title": "Mathematics meets silicon", "lead": 0.6, "tail": 1.0, "lines": [
+      {"id": "believe", "text": "But why believe these numbers?", "gap": 0.5},
+      {"id": "induct", "text": "Five timing properties are proved on the hardware description itself. They hold from reset. And whenever they have held for a few steps, they hold for the next. So they hold forever.", "gap": 0.5},
+      {"id": "controls", "text": "Seven deliberately false versions were refuted.", "gap": 0.35},
+      {"id": "agree", "text": "Then, the five programs ran on the model, on the hardware description, and on the signed-off netlist. Pin for pin, they agreed, for one hundred fifty-four thousand and sixty-five cycles.", "gap": 0.6},
+      {"id": "silicon", "text": "And this is where the mathematics lands: nine thousand cells, a third of a kilometre of wire, timing closed at fifty megahertz.", "gap": 0.5},
+      {"id": "honesty", "text": "It has not been fabricated. These are properties of a design, not measurements of silicon.", "gap": 0.2}
+    ]},
+    {"id": "s9", "title": "One architecture", "lead": 1.0, "tail": 6.0, "lines": [
+      {"id": "return", "text": "So, return to the quiet wire, and the single pulse.", "gap": 0.9},
+      {"id": "number", "text": "It was never only a voltage. It was a number, inside a window, inside a program.", "gap": 1.6},
+      {"id": "one", "text": "One architecture. Many protocols.", "gap": 0}
+    ]}
+  ]
+}
