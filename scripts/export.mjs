@@ -24,7 +24,7 @@ const browser = await chromium.launch({channel: 'chrome', headless: true, args: 
 const page = await browser.newPage({viewport: {width: 1280, height: 720}})
 page.on('pageerror', e => { throw e })
 await page.goto(`${url}?lab&w=${width}`)
-await page.waitForFunction(() => window.film, null, {timeout: 120000})
+await page.waitForFunction(() => window.filmInfo, null, {timeout: 120000})
 const info = await page.evaluate(() => window.filmInfo), from = Number(o.from), to = Math.min(Number(o.to ?? info.duration), info.duration), frames = Math.round((to - from) * fps)
 console.log(`${frames} frames, ${width} × ${height}, ${fps} per second, on ${await page.evaluate(() => window.film.world.gpu())}`)
 

@@ -2,11 +2,11 @@ import {expect, test, type Page} from '@playwright/test'
 
 interface Api {film: {render(t: number): void}; filmInfo: {duration: number; scenes: {id: string; start: number; end: number}[]; srt: string}; player: {t: number; playing: boolean; seek(t: number): void}}
 const watch = (page: Page) => { const bad: string[] = []; page.on('pageerror', e => bad.push(e.message)); page.on('console', m => { if (m.type() === 'error') bad.push(m.text()) }); return bad }
-const ready = (page: Page, what: 'film' | 'player') => page.waitForFunction(w => w in window, what, {timeout: 90_000})
+const ready = (page: Page, what: 'filmInfo' | 'player') => page.waitForFunction(w => w in window, what, {timeout: 90_000})
 
 test('draws every scene, and the same time always gives the same picture', async ({page}) => {
   const bad = watch(page)
-  await page.goto('?lab&w=320'); await ready(page, 'film')
+  await page.goto('?lab&w=320'); await ready(page, 'filmInfo')
   const r = await page.evaluate(() => {
     const {film, filmInfo} = window as unknown as Api, c = document.getElementById('film') as HTMLCanvasElement, s = document.createElement('canvas'); s.width = 64; s.height = 36
     const g = s.getContext('2d', {willReadFrequently: true})!
